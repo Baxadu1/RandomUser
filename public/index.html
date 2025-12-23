@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Assignment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="loadUser">Get Random User</button>
+  <div id="output"></div>
+
+  <script>
+    document.getElementById("loadUser").addEventListener("click", async () => {
+      const resp = await fetch("/random-user");
+      const data = await resp.json();
+
+      const userCard = `
+        <h2>${data.user.firstName} ${data.user.lastName}</h2>
+        <img src="${data.user.picture}" alt="profile">
+        <p>Gender: ${data.user.gender}</p>
+        <p>Age: ${data.user.age}</p>
+        <p>DOB: ${new Date(data.user.dob).toDateString()}</p>
+        <p>Address: ${data.user.address}, ${data.user.city}, ${data.user.country}</p>
+        <h3>Country Info</h3>
+        <img src="${data.countryInfo.flag}" width="80">
+        <p>Capital: ${data.countryInfo.capital}</p>
+        <p>Languages: ${data.countryInfo.languages}</p>
+        <p>Currency: ${data.countryInfo.currency}</p>
+        <p>Rates: 1 ${data.countryInfo.currency} = ${data.rates.toUSD} USD, ${data.rates.toKZT} KZT</p>
+        <h3>News</h3>
+        ${data.headlines.map(h => `
+          <div>
+            <h4>${h.title}</h4>
+            <img src="${h.image || ''}" width="150">
+            <p>${h.description || ''}</p>
+            <a href="${h.url}" target="_blank">Read more</a>
+          </div>
+        `).join("")}
+      `;
+      document.getElementById("output").innerHTML = userCard;
+    });
+  </script>
+</body>
+</html>
